@@ -102,3 +102,10 @@ uint *hom_sum(size_t n, size_t q, uint *C1, uint *C2){
 	size_t l = (n+1) * ceil_log2(q);
 	return vec_sum(C1, C2, (n+1)*l, q);
 }
+
+
+uint *hom_prod(size_t n, size_t q, uint *C1, uint *C2){
+	size_t l = (n+1) * ceil_log2(q);
+	uint *h_C1 = binary_decomp(C1,n,l,q);
+	return mat_prod(h_C1, C2, l,n+1,l);
+}

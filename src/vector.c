@@ -136,6 +136,7 @@ uint *mat_vec_prod(uint *mat, uint *vec, size_t n, size_t l, size_t q){
 	return res;
 }
 
+
 uint *mat_sum(uint *mat_A, uint *mat_B, size_t n, size_t l, size_t q){
 	uint *sum = new_matrix(n,l);
 
@@ -216,13 +217,49 @@ char compare_vec(uint *vec_a, uint *vec_b, size_t n){
 }
 
 
-uint *get_gadget_inv(size_t n, size_t l, size_t q){
-	uint *h = new_matrix(n+1, l);
-	size_t x;
+uint *binary_decomp(uint *mat_C, size_t n, size_t l, size_t q){
+	uint *mat_out = new_matrix(l, l);
+	uint p = ceil_log2(q);
 
-	for (size_t i=0; i<n+1; i++){
-		x = i+(ceil_log2(q))*i*(n+1);
-		h[x] = 1;
+	for (size_t i = 0; i<n+1 ; i++){
+		for (size_t j = 0; j<l ; j++){
+			uint e = mat_C[i*l+j];  // item of the cipher matrix to decompose in bits
+
+			//[[ , , ]     [ , , ]
+			//[ , e, ] ->  [ ,  lsb_0(e), lsb_1(e) ... , ]
+			//[ , , ]]     [ , , ]
+
+			// Example
+			//   [[2, 2]           [[0, 1, 0, 1]
+			//    [1, 2]            [1, 0, 0, 1]
+			//    [3, 3]   -->      [1, 1, 1, 1] 
+			//    [1, 1]]           [1, 0, 1, 0]]
+
+			for (size_t k = 0; k<p ; k++){
+				uint tmp_bit = (e>>k)&1;  // k-th LSB of e
+
+				mat_out[i*(l*p) + j + k*l] = tmp_bit;  
+			}
+		}
 	}
-	return h;
+
+	return mat_out;
+}
+
+
+uint *mat_prod(uint *mat_A, uint *mat_B, size_t A_rows, size_t B_cols, size_t l){
+	uint *prod = new_matrix(A_rows, B_cols);
+	uint sum;
+
+	for (size_t i = 0; i<B_cols; i++){
+		for (size_t j = 0; j<A_rows; j++){
+			sum = 0;
+			for (size_t k = 0; k<l; k++){
+				sum += mat_A[j+k*A_rows] * mat_B[k+i*l];
+			}
+				prod[i*A_rows+j] = sum;
+		}
+	}
+
+	return prod;
 }

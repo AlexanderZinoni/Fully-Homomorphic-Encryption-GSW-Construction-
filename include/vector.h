@@ -57,4 +57,7 @@ uint *get_gadget_mat(size_t n, size_t l, size_t q);
 char compare_vec(uint *vec_a, uint *vec_b, size_t n);
 
 
-uint *get_gadget_inv(size_t n, size_t l, size_t q);
+uint *binary_decomp(uint *mat_C, size_t n, size_t l, size_t q);
+
+
+uint *mat_prod(uint *mat_A, uint *mat_B, size_t A_rows, size_t B_cols, size_t l);
