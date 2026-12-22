@@ -40,11 +40,13 @@ So $C \cdot s$ is of small magnitude if $\mu$ is 0.
 
 ## What I still need to do:
 
-- [ ] Add Homomorphic product.
 - [ ] Use something more cryptographically secure than `rand()`.
+- [ ] Homomorphic product takes way too long: 330.032410s for $n = 640,\; q = 2¹⁵,\; \sigma = 2.3$.
 
 ## Fixes and progress: 
+- [x] Add Key Gen, Enc and Dec. 
 - [x] Add Homomorphic sum.
+- [x] Add Homomorphic product.
 - [x] Encrypting `0` takes `0.15s` while encrypting `1` takes `0.21s` on average which is an obvious security flaw (with the parameters: $n = 640,\; q = 2¹⁵,\; \sigma = 2.3$). The problem was that I was not summing the gadget matrix if $\mu = 0$, I now do it in both cases and add $\mu \cdot G$ to $B$. Encryption now takes about `0.25s` in both cases.
 - [x] No more memory leaks, checked with valgrind.
 
